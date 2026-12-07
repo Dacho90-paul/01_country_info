@@ -27,5 +27,8 @@ if response.status_code == 200:
     print(f"Capital: {capital}")
     print(f"Population: {population:,}")
     print(f"Currency: {currency}")
+elif response.status_code == 404:
+    print(f"Country not found. Check the spelling.")
 else:
-    print("Request failed. Status:", response.status_code)
+    print(f"Unexpected error: {response.status_code}")
+    print(response.text)
